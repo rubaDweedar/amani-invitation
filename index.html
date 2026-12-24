@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف عبدالله وأماني</title>
+    <!-- أيقونة عنوان الصفحة (Favicon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+    <!-- مكتبة تحويل HTML إلى صورة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- استدعاء خطوط عربية أنيقة من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;700&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات الألوان الأساسية */
+        :root {
+            --primary-color: #d4af37; /* لون ذهبي */
+            --bg-color: #fdfbf7; /* لون سكري فاتح */
+            --text-color: #333;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.95)), 
+                        url('cover.avif') center/cover fixed;
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* خط الربط الرأسي المترابط بين الأقسام */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent, 
+                var(--primary-color) 15%, 
+                var(--primary-color) 85%, 
+                transparent
+            );
+            z-index: -1;
+            opacity: 0.25;
+        }
+        h1, h2, h3 {
+            font-family: 'Amiri', serif;
+            color: var(--primary-color);
+        }
+        /* إعدادات الأقسام لتملأ الشاشة وتظهر بحركة */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0; /* مخفي مبدئياً */
+            transform: translateY(50px); /* مزاح للأسفل قليلاً */
+            transition: all 1s ease-in-out; /* حركة الظهور */
+        }
+        /* كلاس يضاف عبر الجافاسكربت عند الوصول للقسم */
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* القسم الأول (الترحيب) */
+        .hero {
+            background: transparent;
+        }
+        .hero h1 {
+            margin: 10px 0;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: #555;
+        }
+        .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 600px;
+            margin: 15px auto;
+            line-height: 1.8;
+        }
+        .names-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .bride-groom-name {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(2.5rem, 8vw, 4.2rem);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .names-and {
+            font-size: clamp(2rem, 7vw, 3rem);
+            color: var(--primary-color);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin: 0 25px; /* مسافة واضحة بين الرمز والأسماء */
+        }
+        .parents-names-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 650px;
+            margin: 15px auto;
+        }
+        .parent-name {
+            flex: 1;
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.1rem, 4.5vw, 1.7rem);
+            color: #444;
+            font-weight: bold;
+            text-align: center;
+        }
+        .parents-separator {
+            color: var(--primary-color);
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            margin: 0 15px;
+        }
+        /* تخطيط شبكة التفاصيل */
+        .details-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+        .detail-item {
+            flex: 1;
+            min-width: 280px;
+            max-width: 320px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .detail-item h2 {
+            font-size: 2rem;
+            margin: 10px 0;
+            font-family: 'Amiri', serif;
+            color: var(--primary-color);
+        }
+        .detail-item p {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        .elegant-date {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-family: 'Amiri', serif;
+        }
+        .elegant-date .day-number {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+        .elegant-date .month-name {
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            color: #444;
+            font-weight: 500;
+        }
+        .elegant-date .year-number {
+            font-size: clamp(1.4rem, 5vw, 1.8rem);
+            color: #555;
+        }
+        .elegant-date .date-divider {
+            width: 1px;
+            height: 35px;
+            background-color: var(--primary-color);
+            opacity: 0.5;
+        }
+        .footer-greeting {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-top: 35px;
+        }
+        /* زر الخريطة */
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #b5952f;
+        }
+        .icon {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .top-ornament {
+            margin-top: -20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .scroll-down {
+            margin-top: 30px;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+        
+        /* رمز الاستجابة السريعة (QR Code) */
+        .qr-code-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+        .qr-code {
+            width: 140px;
+            height: 140px;
+            border: 2px solid var(--primary-color);
+            padding: 5px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .qr-text {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+            font-weight: bold;
+        }
+        
+        /* زر حفظ الدعوة العائم */
+        .download-btn-container {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1000;
+        }
+        .download-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            background-color: #b5952f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* تأثيرات وضع التنزيل كصورة جوال */
+        body.download-mode {
+            background: linear-gradient(rgba(253, 251, 247, 0.9), rgba(253, 251, 247, 0.95)), 
+                        url('cover.avif') center/cover !important;
+            width: 420px !important;
+            margin: 0 auto !important;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1) !important;
+        }
+        body.download-mode section {
+            min-height: auto !important;
+            padding: 40px 20px !important;
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+        body.download-mode .scroll-down,
+        body.download-mode .download-btn-container,
+        body.download-mode::before {
+            display: none !important;
+        }
+        body.download-mode .btn,
+        body.download-mode .map-instruction {
+            display: none !important;
+        }
+        body.download-mode .qr-code-container {
+            display: flex !important;
+        }
+        body.download-mode .details-grid {
+            flex-direction: column !important;
+            gap: 40px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القسم الأول: الأسماء -->
+    <section class="hero">
+        <div class="top-ornament">
+            <svg viewBox="0 0 100 40" width="120" height="48" fill="none" stroke="var(--primary-color)" stroke-width="1.2" stroke-linecap="round">
+                <!-- Left flourish -->
+                <path d="M15,20 C25,12 35,28 45,20" />
+                <path d="M25,16 C30,12 38,15 40,20" />
+                <!-- Right flourish -->
+                <path d="M85,20 C75,12 65,28 55,20" />
+                <path d="M75,16 C70,12 62,15 60,20" />
+                <!-- Center elegant heart -->
+                <path d="M50,15 C47,10 42,12 42,17 C42,23 50,28 50,28 C50,28 58,23 58,17 C58,12 53,10 50,15 Z" fill="var(--primary-color)" />
+                <!-- Decorative dot at bottom -->
+                <circle cx="50" cy="33" r="1.5" fill="var(--primary-color)" />
+            </svg>
+        </div>
+        <p>بسم الله الرحمن الرحيم</p>
+        <p class="quran-verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ</p>
+        <p>بكل محبة وود يتشرف كل من</p>
+        <div class="parents-names-container">
+            <div class="parent-name">السيد محمد العبد أبو زعنونة</div>
+            <div class="parents-separator">و</div>
+            <div class="parent-name">السيد رياض أحمد ادويدار</div>
+        </div>
+        <p>بدعوتكم لحضور حفل زفاف نجليهما</p>
+        <h1 class="names-container">
+            <span class="bride-groom-name">عبدالله</span>
+            <span class="names-and">&amp;</span>
+            <span class="bride-groom-name">أماني</span>
+        </h1>
+        <a href="#date-section" class="scroll-down">↓</a>
+    </section>
+
+    <!-- القسم الثاني: تفاصيل الحفل -->
+    <section id="date-section">
+        <div class="details-grid">
+            <!-- موعد الفرح -->
+            <div class="detail-item">
+                <div class="icon">
+                    <svg class="ornament" viewBox="0 0 120 40" width="120" height="40" fill="none" stroke="var(--primary-color)" stroke-width="1.5" stroke-linecap="round">
+                        <path d="M10,20 C30,10 40,30 50,20 Q53,17 55,20 C57,23 59,20 60,20 Q67,20 70,20 C80,30 90,10 110,20" />
+                        <path d="M30,17 C35,12 45,15 47,20" />
+                        <path d="M90,17 C85,12 75,15 73,20" />
+                        <path d="M60,12 C58,16 58,24 60,28 C62,24 62,16 60,12 Z" fill="var(--primary-color)" />
+                        <path d="M56,15 C54,18 55,22 57,25" />
+                        <path d="M64,15 C66,18 65,22 63,25" />
+                        <circle cx="60" cy="8" r="1.5" fill="var(--primary-color)" />
+                    </svg>
+                </div>
+                <h2>وذلك بمشيئة الله تعالى<br>يوم الثلاثاء الموافق</h2>
+                <div class="elegant-date">
+                    <span class="day-number">5</span>
+                    <span class="date-divider"></span>
+                    <span class="month-name">كانون الثاني</span>
+                    <span class="date-divider"></span>
+                    <span class="year-number">2027م</span>
+                </div>
+                <p style="font-size: 1.25rem; font-weight: bold; color: #333; margin: 15px 0; line-height: 1.6;">
+                    في تمام الساعة السادسة مساءً<br>
+                    في قاعات الروبي للاحتفالات - القاعة الملوكية - عين الباشا
+                </p>
+                <p>حضوركم يكمل فرحتنا</p>
+                <p style="font-size: 1.05rem; color: #777; margin-top: 5px;">(يمنع اصطحاب الأطفال)</p>
+            </div>
+
+            <!-- مكان الحفل -->
+            <div class="detail-item">
+                <div class="icon">
+                    <svg class="ornament" viewBox="0 0 120 40" width="120" height="40" fill="none" stroke="var(--primary-color)" stroke-width="1.5" stroke-linecap="round">
+                        <path d="M10,20 C30,10 40,30 50,20 Q53,17 55,20 C57,23 59,20 60,20 Q67,20 70,20 C80,30 90,10 110,20" />
+                        <path d="M30,17 C35,12 45,15 47,20" />
+                        <path d="M90,17 C85,12 75,15 73,20" />
+                        <path d="M60,12 C58,16 58,24 60,28 C62,24 62,16 60,12 Z" fill="var(--primary-color)" />
+                        <path d="M56,15 C54,18 55,22 57,25" />
+                        <path d="M64,15 C66,18 65,22 63,25" />
+                        <circle cx="60" cy="8" r="1.5" fill="var(--primary-color)" />
+                    </svg>
+                </div>
+                <a href="https://share.google/TeqwnFq5HRfahGHIz" target="_blank" class="btn">عرض الموقع على الخريطة</a>
+                
+                <!-- الرمز المائي للـ QR Code (يظهر فقط في الصورة المحملة) -->
+                <div class="qr-code-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fshare.google%2FTeqwnFq5HRfahGHIz&color=8a6f27" alt="موقع القاعة" class="qr-code">
+                    <p class="qr-text">امسح الرمز لمشاهدة الموقع على الخريطة</p>
+                </div>
+            </div>
+        </div>
+        <h3 class="footer-greeting">بانتظاركم!</h3>
+    </section>
+
+    <!-- زر تحميل الدعوة كصورة متكاملة -->
+    <div class="download-btn-container">
+        <button onclick="downloadInvitation()" class="download-btn">
+            <span>📥</span>
+            <span id="download-btn-text">حفظ كصورة</span>
+        </button>
+    </div>
+
+    <!-- كود الجافاسكريبت لتفعيل حركة الظهور وتحميل الصورة -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.3 }); // يظهر القسم عندما يظهر 30% منه على الشاشة
+
+        document.querySelectorAll('section').forEach((sec) => {
+            observer.observe(sec);
+        });
+
+        // دالة حفظ الدعوة كصورة للجوال
+        async function downloadInvitation() {
+            const btnText = document.getElementById('download-btn-text');
+            const originalText = btnText.innerText;
+            btnText.innerText = 'جاري الحفظ...';
+            
+            // تهيئة وضع التحميل وتثبيت ظهور الأقسام بالكامل
+            document.body.classList.add('download-mode');
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.add('visible'));
+            
+            // الانتظار حتى تحميل الـ QR Code بالكامل
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            html2canvas(document.body, {
+                useCORS: true,
+                allowTaint: true,
+                scale: 3, // وضوح خارق 3x مناسب للطباعة والمشاركة
+                scrollY: 0,
+                windowWidth: 420, // عرض متناسق كبطاقة دعوة WhatsApp عمودية
+                windowHeight: document.body.scrollHeight
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'دعوة_زفاف_عبدالله_وأماني.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // إعادة الوضع الافتراضي للموقع
+                document.body.classList.remove('download-mode');
+                btnText.innerText = originalText;
+            }).catch(err => {
+                console.error('خطأ أثناء توليد الصورة:', err);
+                alert('عذراً، واجهنا مشكلة أثناء حفظ الصورة.');
+                document.body.classList.remove('download-mode');
+                btnText.innerText = originalText;
+            });
+        }
+    </script>
+</body>
+</html>
