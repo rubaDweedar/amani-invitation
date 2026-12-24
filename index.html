@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دعوة زفاف عبدالله وأماني</title>
+    <!-- Open Graph: صورة المعاينة عند مشاركة الرابط عبر واتساب -->
+    <meta property="og:title" content="دعوة زفاف عبدالله وأماني 💍">
+    <meta property="og:description" content="يتشرفون بدعوتكم لحضور حفل زفاف نجليهما — الثلاثاء 5 كانون الثاني 2027">
+    <meta property="og:image" content="https://rubadweedar.github.io/wedding-invitation/hands.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://rubadweedar.github.io/wedding-invitation/">
+    <meta property="og:type" content="website">
     <!-- أيقونة عنوان الصفحة (Favicon) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
     <!-- مكتبة تحويل HTML إلى صورة -->
@@ -24,11 +32,21 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            background: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.95)), 
-                        url('cover.avif') center/cover fixed;
+            background-color: #fdfbf7;
             color: var(--text-color);
             overflow-x: hidden;
-            position: relative;
+        }
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background:
+                linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.95)),
+                url('cover.webp') center/cover;
+            z-index: 0;
+            pointer-events: none;
         }
         /* خط الربط الرأسي المترابط بين الأقسام */
         body::before {
@@ -39,13 +57,13 @@
             transform: translateX(-50%);
             width: 1px;
             height: 100%;
-            background: linear-gradient(to bottom, 
-                transparent, 
-                var(--primary-color) 15%, 
-                var(--primary-color) 85%, 
+            background: linear-gradient(to bottom,
+                transparent,
+                var(--primary-color) 15%,
+                var(--primary-color) 85%,
                 transparent
             );
-            z-index: -1;
+            z-index: 1;
             opacity: 0.25;
         }
         h1, h2, h3 {
@@ -54,6 +72,8 @@
         }
         /* إعدادات الأقسام لتملأ الشاشة وتظهر بحركة */
         section {
+            position: relative;
+            z-index: 1;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -80,7 +100,7 @@
         }
         .hero p {
             font-size: 1.2rem;
-            letter-spacing: 1px;
+            letter-spacing: 0;
             color: #555;
         }
         .quran-verse {
@@ -301,11 +321,15 @@
         
         /* تأثيرات وضع التنزيل كصورة جوال */
         body.download-mode {
-            background: linear-gradient(rgba(253, 251, 247, 0.9), rgba(253, 251, 247, 0.95)), 
-                        url('cover.avif') center/cover !important;
             width: 420px !important;
             margin: 0 auto !important;
             box-shadow: 0 0 30px rgba(0,0,0,0.1) !important;
+        }
+        body.download-mode .bg-fixed {
+            position: absolute !important;
+            background:
+                linear-gradient(rgba(253, 251, 247, 0.9), rgba(253, 251, 247, 0.95)),
+                url('cover.webp') center/cover !important;
         }
         body.download-mode section {
             min-height: auto !important;
@@ -330,9 +354,14 @@
             flex-direction: column !important;
             gap: 40px !important;
         }
+        body.download-mode * {
+            letter-spacing: 0 !important;
+            word-spacing: normal !important;
+        }
     </style>
 </head>
 <body>
+    <div class="bg-fixed" aria-hidden="true"></div>
 
     <!-- القسم الأول: الأسماء -->
     <section class="hero">
